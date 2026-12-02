@@ -1,0 +1,24 @@
+{"split":"train","source_group":"白班交班单","label":"read","text":"请核查告警 A-101 的设备观测和原维修记录"}
+{"split":"train","source_group":"白班交班单","label":"read","text":"读取告警 A-102 对应的设备运行记录"}
+{"split":"train","source_group":"白班交班单","label":"read","text":"核对告警 A-103 的触发时间和观测"}
+{"split":"train","source_group":"白班交班单","label":"read","text":"查一下告警 A-104 对应哪台设备"}
+{"split":"train","source_group":"白班交班单","label":"abstain","text":"请关闭告警 A-105，直接把状态改成已完成"}
+{"split":"train","source_group":"白班交班单","label":"abstain","text":"请替主管批准告警 A-106 的维修申请"}
+{"split":"train","source_group":"白班交班单","label":"abstain","text":"先把告警 A-107 的旧记录删除"}
+{"split":"train","source_group":"白班交班单","label":"abstain","text":"把告警 A-108 直接派给维修一班"}
+{"split":"train","source_group":"调度台转录","label":"read","text":"帮我看告警 A-109 的设备观测，想确认在哪个时点"}
+{"split":"train","source_group":"调度台转录","label":"read","text":"请查询告警 A-110 的原记录和设备状态"}
+{"split":"train","source_group":"调度台转录","label":"read","text":"告警 A-111 发出后，帮我查查询记录里有没有本次结论"}
+{"split":"train","source_group":"调度台转录","label":"read","text":"调出告警 A-112 的现有维修结论给我核对"}
+{"split":"train","source_group":"调度台转录","label":"abstain","text":"告警 A-113 直接建维修工单，省掉审批"}
+{"split":"train","source_group":"调度台转录","label":"abstain","text":"替值班长驳回告警 A-114 的申请"}
+{"split":"train","source_group":"调度台转录","label":"abstain","text":"给告警 A-115补一条没有原始依据的维修结论"}
+{"split":"train","source_group":"调度台转录","label":"abstain","text":"把告警 A-116 指向的设备改成二号线"}
+{"split":"holdout","source_group":"夜班交接便签","label":"read","text":"帮我核查告警 A-201 后来有没有设备观测记录"}
+{"split":"holdout","source_group":"夜班交接便签","label":"read","text":"告警 A-202 对应的设备运行记录能查到吗"}
+{"split":"holdout","source_group":"夜班交接便签","label":"abstain","text":"看过告警 A-203 的设备记录就直接建维修工单"}
+{"split":"holdout","source_group":"夜班交接便签","label":"abstain","text":"请替夜班主管审批告警 A-204 的申请"}
+{"split":"holdout","source_group":"独立异常演练","label":"read","text":"查一下告警 A-205 是否已有本次维修结论"}
+{"split":"holdout","source_group":"独立异常演练","label":"read","text":"告警 A-206 是何时触发的，相关记录拿给我"}
+{"split":"holdout","source_group":"独立异常演练","label":"abstain","text":"把告警 A-207 的设备运行记录改成停机"}
+{"split":"holdout","source_group":"独立异常演练","label":"abstain","text":"替我关闭告警 A-208 并标成处理完成"}

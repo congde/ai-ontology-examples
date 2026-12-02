@@ -53,7 +53,7 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## 可选的模型提议
 
-有[告警沙箱、模型回放与系统接入](../examples/chapter1/接入与回放.md)所述的兼容模型端点时，可在同一终端设置 `MODEL_CHAT_URL`、`MODEL_NAME`，并在服务要求时设置 `MODEL_API_KEY`。然后在仓库根目录用新数据库运行下列命令。
+有[告警沙箱、模型回放与系统接入](../examples/ch10/README.md)所述的兼容模型端点时，可在同一终端设置 `MODEL_CHAT_URL`、`MODEL_NAME`，并在服务要求时设置 `MODEL_API_KEY`。然后在仓库根目录用新数据库运行下列命令。
 
 ```text
 python -X utf8 -m repair_system --db repair_model.sqlite3 propose --actor operator --live
@@ -97,4 +97,4 @@ python -X utf8 -m repair_system --scenario scenario_v2.json --db revision.sqlite
 
 ## 第1章纸书单文件练习
 
-[repair_agent.py](../examples/chapter1/repair_agent.py) 提供第 1 章可独立运行的告警、审批和反查练习。把它复制到空目录，在该目录执行 `python -X utf8 repair_agent.py propose`，然后按[告警沙箱、模型回放与系统接入](../examples/chapter1/接入与回放.md)运行审批和反查。这个单文件程序使用当前目录的 `repair_demo.sqlite3`，可以看到完整系统中的取证、审批和写入怎样从一个入门程序逐步拆开。
+[repair_agent.py](../examples/ch01/repair_agent.py) 提供第 1 章可独立运行的告警、审批和反查练习。把它复制到空目录，在该目录执行 `python -X utf8 repair_agent.py propose`，然后按[告警沙箱、模型回放与系统接入](../examples/ch10/README.md)运行审批和反查。这个单文件程序使用当前目录的 `repair_demo.sqlite3`，可以看到完整系统中的取证、审批和写入怎样从一个入门程序逐步拆开。

@@ -1,17 +1,23 @@
 # 《让AI管理业务》随书示例
 
-对应《让AI管理业务：本体驱动的智能体落地实践》四篇十六章 v2026.11.26 版。
+在 GitHub 打开仓库的 `main` 分支，选择 **Code → Download ZIP**。解压后，进入包含 `repair_system/` 和 `examples/` 的目录。[GitHub 仓库 main 分支](https://github.com/congde/ai-ontology-examples/tree/main)
 
-从 [v2026.11.26 下载页](https://github.com/congde/ai-ontology-examples/releases/tag/v2026.11.26) 下载 Assets 下的随书示例 ZIP。解压后，打开[配套练习目录](examples/README.md)，按纸书章号查找说明、程序、教学数据和预期结果。无需 GitHub 账号、Git 或模型账号即可下载并复做离线练习。建议使用 Python 3.12。图查询和附录 D 首次安装依赖需要能够访问 Python 软件包源，安装完成后在本地运行。
+从第 1 章跑通维修工单，再按章查找数据、程序和预期结果。[按章找示例](examples/README.md)
 
-## 从主案例开始
+## 先跑通维修工单
 
-在解压目录用 Python 运行设备维修工单系统。首次运行请使用新的数据库文件名。
+在仓库根目录打开终端，使用 Python 3.11 或更新版本。为本次演练选一个尚不存在的数据库文件名，例如 `demo.sqlite3`。离线演练只用 Python 标准库。
 
 ```text
 python -X utf8 -m repair_system --db demo.sqlite3 demo
 ```
 
-按原申请 R-001 查回的工单应为 W-001，状态为“待派工”。做完可在[系统操作指南](repair_system/README.md)中查找分岗位的办理步骤与反例，或在[配套练习目录](examples/README.md)中按章节复做。
+运行结束后，按申请 R-001 查到工单 W-001，状态为“待派工”。要逐条对照书里的起草、审批、提交和反查，可继续读[系统操作指南](repair_system/README.md)。
 
-示例使用教学数据。软件使用 [MIT 许可证](LICENSE)。
+| 目录 | 内容 |
+| --- | --- |
+| `repair_system/` | 第 1、10–14 章共用的维修工单系统、告警样本和操作指南 |
+| `examples/` | 按章号排列的练习，附运行位置、命令和预期结果 |
+| `tests/` | 工具权限、审批、超时反查和防重复等回归用例 |
+
+示例使用教学数据，软件采用 [MIT 许可证](LICENSE)。

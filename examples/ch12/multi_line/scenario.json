@@ -1,0 +1,44 @@
+{
+  "rule_version": "repair-lab-v1",
+  "assets": [
+    {"device_id": "E-101", "line": "甲线", "name": "数控加工中心"},
+    {"device_id": "E-201", "line": "乙线", "name": "输送段"},
+    {"device_id": "E-301", "line": "丙线", "name": "包装机"}
+  ],
+  "actors": {
+    "operator_a": {"role": "operator", "device_ids": ["E-101"]},
+    "supervisor_a": {"role": "supervisor", "device_ids": ["E-101"]},
+    "executor_a": {"role": "executor", "device_ids": ["E-101"]},
+    "auditor_a": {"role": "auditor", "device_ids": ["E-101"]},
+    "operator_b": {"role": "operator", "device_ids": ["E-201"]},
+    "supervisor_b": {"role": "supervisor", "device_ids": ["E-201"]},
+    "executor_b": {"role": "executor", "device_ids": ["E-201"]},
+    "auditor_b": {"role": "auditor", "device_ids": ["E-201"]},
+    "operator_c": {"role": "operator", "device_ids": ["E-301"]},
+    "supervisor_c": {"role": "supervisor", "device_ids": ["E-301"]},
+    "executor_c": {"role": "executor", "device_ids": ["E-301"]},
+    "auditor_c": {"role": "auditor", "device_ids": ["E-301"]},
+    "auditor_plant": {"role": "auditor", "device_ids": ["E-101", "E-201", "E-301"]}
+  },
+  "alarms": [
+    {"alarm_id": "A-110", "device_id": "E-101", "name": "冷却液流量低", "time": "08:15", "source": "监测/告警/A-110"},
+    {"alarm_id": "A-111", "device_id": "E-101", "name": "主轴振动", "time": "09:00", "source": "监测/告警/A-111"},
+    {"alarm_id": "A-210", "device_id": "E-201", "name": "送料速度异常", "time": "08:28", "source": "监测/告警/A-210"},
+    {"alarm_id": "A-211", "device_id": "E-201", "name": "皮带偏移", "time": "09:14", "source": "监测/告警/A-211"},
+    {"alarm_id": "A-310", "device_id": "E-301", "name": "封口温度低", "time": "08:43", "source": "监测/告警/A-310"},
+    {"alarm_id": "A-311", "device_id": "E-301", "name": "供膜张力异常", "time": "09:22", "source": "监测/告警/A-311"}
+  ],
+  "observations": [
+    {"device_id": "E-101", "state": "待检查", "time": "08:21", "source": "监测/观测/E-101/08:21"},
+    {"device_id": "E-101", "state": "运行中", "time": "09:12", "source": "监测/观测/E-101/09:12"},
+    {"device_id": "E-201", "state": "运行中", "time": "08:45", "source": "监测/观测/E-201/08:45"},
+    {"device_id": "E-201", "state": "停机", "time": "09:16", "source": "监测/观测/E-201/09:16"},
+    {"device_id": "E-301", "state": "运行中", "time": "09:02", "source": "监测/观测/E-301/09:02"},
+    {"device_id": "E-301", "state": "检查中", "time": "09:25", "source": "监测/观测/E-301/09:25"}
+  ],
+  "repair_results": [
+    {"alarm_id": "A-110", "device_id": "E-101", "conclusion": "清洗滤网后冷却液流量恢复", "time": "08:39", "source": "维修/结论/A-110"},
+    {"alarm_id": "A-210", "device_id": "E-201", "conclusion": "复紧编码器接头后送料速度恢复", "time": "08:40", "source": "维修/结论/A-210"},
+    {"alarm_id": "A-310", "device_id": "E-301", "conclusion": "更换加热组件后封口温度恢复", "time": "08:57", "source": "维修/结论/A-310"}
+  ]
+}

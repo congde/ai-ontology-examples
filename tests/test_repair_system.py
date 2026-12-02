@@ -156,7 +156,7 @@ class WorkflowTests(unittest.TestCase):
         resource = book / "随书资源/技术详解/第01章-技术详解.md"
         fences = re.findall(r"^```python\n(.*?)\n```$", resource.read_text(encoding="utf-8"), re.M | re.S)
         self.assertEqual(len(fences), 3)
-        script = ROOT / "examples/chapter1/repair_agent.py"
+        script = ROOT / "examples/ch01/repair_agent.py"
         self.assertEqual(script.read_text(encoding="utf-8"), "\n\n".join(fences) + "\n")
 
 

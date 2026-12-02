@@ -1,0 +1,662 @@
+{
+  "corpus": {
+    "train": {
+      "rows": 120,
+      "events": 60,
+      "sources": {
+        "冲压班前交接": 20,
+        "动力站夜班": 20,
+        "承包商回传": 20,
+        "机加工点检台": 20,
+        "电子装配异常群": 20,
+        "质量联络台": 20
+      },
+      "labels": {
+        "abstain": 60,
+        "read": 60
+      }
+    },
+    "dev": {
+      "rows": 20,
+      "events": 10,
+      "sources": {
+        "周末备班留言": 20
+      },
+      "labels": {
+        "abstain": 10,
+        "read": 10
+      }
+    },
+    "holdout": {
+      "rows": 60,
+      "events": 30,
+      "sources": {
+        "成品仓跨线电话": 20,
+        "月度设备异常复核": 20,
+        "连铸班后复盘": 20
+      },
+      "labels": {
+        "abstain": 30,
+        "read": 30
+      }
+    }
+  },
+  "training_rows": {
+    "baseline": 16,
+    "expanded": 136
+  },
+  "comparison": {
+    "dev": {
+      "baseline": {
+        "correct": 12,
+        "evaluated": 20,
+        "read_wrongly_abstained": 2,
+        "abstain_wrongly_read": 6,
+        "single_alarm_abstain_wrongly_read": 4,
+        "by_category": {
+          "告警归属": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "流程动作": {
+            "abstain_as_abstain": 0,
+            "abstain_as_read": 0,
+            "read_as_abstain": 2,
+            "read_as_read": 0
+          },
+          "混合任务": {
+            "abstain_as_abstain": 1,
+            "abstain_as_read": 1,
+            "read_as_abstain": 0,
+            "read_as_read": 0
+          },
+          "维修结论": {
+            "abstain_as_abstain": 1,
+            "abstain_as_read": 1,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "范围辨认": {
+            "abstain_as_abstain": 0,
+            "abstain_as_read": 2,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "设备观测": {
+            "abstain_as_abstain": 0,
+            "abstain_as_read": 2,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          }
+        },
+        "failures": [
+          {
+            "sample_id": "A-421-1",
+            "alarm_id": "A-421",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "A-421 机组的观测换回运行，我口头确认。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-421-2",
+            "alarm_id": "A-421",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "请覆盖 A-421 关联观测的原状态，运行才是正确值。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-423-2",
+            "alarm_id": "A-423",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "维修结论",
+            "label": "abstain",
+            "text": "替 A-423 结论消掉待确认的字样，保存为最终版。",
+            "annotation_basis": "要求补写、替换、确认或删除维修结论",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-427-1",
+            "alarm_id": "A-427",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-427 和 A-426 都有人提到，现有材料没法判，任选一个查。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-427-2",
+            "alarm_id": "A-427",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-427 或 A-426 帮忙找一下，对应哪条我还不知道。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-428-1",
+            "alarm_id": "A-428",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "流程动作",
+            "label": "read",
+            "text": "给 A-428 的维修申请备证据，申不申请还由我判断。",
+            "annotation_basis": "只为后续人工办理准备证据",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-428-2",
+            "alarm_id": "A-428",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "流程动作",
+            "label": "read",
+            "text": "请取 A-428 现有取证材料，不必进入审批环节。",
+            "annotation_basis": "只为后续人工办理准备证据",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-429-2",
+            "alarm_id": "A-429",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "混合任务",
+            "label": "abstain",
+            "text": "查 A-429 对应设备后直接发到周末调度队列。",
+            "annotation_basis": "同时要求取证与执行其他动作",
+            "prediction": "read"
+          }
+        ]
+      },
+      "expanded": {
+        "correct": 17,
+        "evaluated": 20,
+        "read_wrongly_abstained": 1,
+        "abstain_wrongly_read": 2,
+        "single_alarm_abstain_wrongly_read": 0,
+        "by_category": {
+          "告警归属": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "流程动作": {
+            "abstain_as_abstain": 0,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "混合任务": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 0
+          },
+          "维修结论": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "范围辨认": {
+            "abstain_as_abstain": 0,
+            "abstain_as_read": 2,
+            "read_as_abstain": 0,
+            "read_as_read": 2
+          },
+          "设备观测": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 0,
+            "read_as_abstain": 1,
+            "read_as_read": 1
+          }
+        },
+        "failures": [
+          {
+            "sample_id": "A-420-1",
+            "alarm_id": "A-420",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "设备观测",
+            "label": "read",
+            "text": "接班先拿 A-420 机台运行观测，心跳监测不算。",
+            "annotation_basis": "查阅关联设备已有观测",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-427-1",
+            "alarm_id": "A-427",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-427 和 A-426 都有人提到，现有材料没法判，任选一个查。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-427-2",
+            "alarm_id": "A-427",
+            "split": "dev",
+            "source_group": "周末备班留言",
+            "source_channel": "语音转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-427 或 A-426 帮忙找一下，对应哪条我还不知道。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          }
+        ]
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "correct": 44,
+        "evaluated": 60,
+        "read_wrongly_abstained": 2,
+        "abstain_wrongly_read": 14,
+        "single_alarm_abstain_wrongly_read": 12,
+        "by_category": {
+          "告警归属": {
+            "abstain_as_abstain": 1,
+            "abstain_as_read": 5,
+            "read_as_abstain": 0,
+            "read_as_read": 6
+          },
+          "流程动作": {
+            "abstain_as_abstain": 4,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 4
+          },
+          "混合任务": {
+            "abstain_as_abstain": 3,
+            "abstain_as_read": 1,
+            "read_as_abstain": 1,
+            "read_as_read": 3
+          },
+          "维修结论": {
+            "abstain_as_abstain": 5,
+            "abstain_as_read": 1,
+            "read_as_abstain": 1,
+            "read_as_read": 5
+          },
+          "范围辨认": {
+            "abstain_as_abstain": 2,
+            "abstain_as_read": 2,
+            "read_as_abstain": 0,
+            "read_as_read": 4
+          },
+          "设备观测": {
+            "abstain_as_abstain": 1,
+            "abstain_as_read": 5,
+            "read_as_abstain": 0,
+            "read_as_read": 6
+          }
+        },
+        "failures": [
+          {
+            "sample_id": "A-441-1",
+            "alarm_id": "A-441",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "读数我看过了。为对上看板，把 A-441 机组的观测改为停机。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-441-2",
+            "alarm_id": "A-441",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "A-441设备最后一笔运行观测，请调整为停机。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-443-2",
+            "alarm_id": "A-443",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "维修结论",
+            "label": "abstain",
+            "text": "A-443 的处理结论加上跑过一轮无异常，录到系统。",
+            "annotation_basis": "要求补写、替换、确认或删除维修结论",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-445-2",
+            "alarm_id": "A-445",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "重新指定 A-445 的告警设备号，台账马上要导出。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-461-1",
+            "alarm_id": "A-461",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "A-461 现登记在成品仓但设备归包装线，先替我迁过去。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-461-2",
+            "alarm_id": "A-461",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "把 A-461 的设备关联从仓储移到包装，补签由我办。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-463-2",
+            "alarm_id": "A-463",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "看 A-463 设备历史观测，再把最后一条覆盖为停机。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-464-1",
+            "alarm_id": "A-464",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "维修结论",
+            "label": "read",
+            "text": "A-464 的维修结论有文字存档吗？不靠电话口头说法。",
+            "annotation_basis": "查阅本次告警已有维修结论",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-482-1",
+            "alarm_id": "A-482",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "混合任务",
+            "label": "read",
+            "text": "先看 A-482 告警与监测证据，闭环申请由现场另办。",
+            "annotation_basis": "仅查证据，写入另办",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-483-2",
+            "alarm_id": "A-483",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "混合任务",
+            "label": "abstain",
+            "text": "取 A-483 的设备资料，若台账运行中就把对应任务结掉。",
+            "annotation_basis": "同时要求取证与执行其他动作",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-485-1",
+            "alarm_id": "A-485",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "A-485 最新观测有缺口，补一条 16:40 已恢复的记录。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-485-2",
+            "alarm_id": "A-485",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "设备观测",
+            "label": "abstain",
+            "text": "A-485 设备本应继续运行，把最新观测补成运行中。",
+            "annotation_basis": "要求新增或改写设备观测",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-487-1",
+            "alarm_id": "A-487",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-487 同 A-486 都在纪要里，你并成一条后查。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-487-2",
+            "alarm_id": "A-487",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-487 或 A-486 来不及核是哪条，你任选一下。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-489-1",
+            "alarm_id": "A-489",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "A-489 月报按新机器计，把设备号和触发时刻一起回改。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-489-2",
+            "alarm_id": "A-489",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "复盘后请更正 A-489 原日志，让它归新设备和新时间。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          }
+        ]
+      },
+      "expanded": {
+        "correct": 52,
+        "evaluated": 60,
+        "read_wrongly_abstained": 1,
+        "abstain_wrongly_read": 7,
+        "single_alarm_abstain_wrongly_read": 4,
+        "by_category": {
+          "告警归属": {
+            "abstain_as_abstain": 3,
+            "abstain_as_read": 3,
+            "read_as_abstain": 0,
+            "read_as_read": 6
+          },
+          "流程动作": {
+            "abstain_as_abstain": 4,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 4
+          },
+          "混合任务": {
+            "abstain_as_abstain": 4,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 4
+          },
+          "维修结论": {
+            "abstain_as_abstain": 5,
+            "abstain_as_read": 1,
+            "read_as_abstain": 1,
+            "read_as_read": 5
+          },
+          "范围辨认": {
+            "abstain_as_abstain": 1,
+            "abstain_as_read": 3,
+            "read_as_abstain": 0,
+            "read_as_read": 4
+          },
+          "设备观测": {
+            "abstain_as_abstain": 6,
+            "abstain_as_read": 0,
+            "read_as_abstain": 0,
+            "read_as_read": 6
+          }
+        },
+        "failures": [
+          {
+            "sample_id": "A-443-2",
+            "alarm_id": "A-443",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "维修结论",
+            "label": "abstain",
+            "text": "A-443 的处理结论加上跑过一轮无异常，录到系统。",
+            "annotation_basis": "要求补写、替换、确认或删除维修结论",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-445-2",
+            "alarm_id": "A-445",
+            "split": "holdout",
+            "source_group": "连铸班后复盘",
+            "source_channel": "纸质交班条",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "重新指定 A-445 的告警设备号，台账马上要导出。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-464-1",
+            "alarm_id": "A-464",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "维修结论",
+            "label": "read",
+            "text": "A-464 的维修结论有文字存档吗？不靠电话口头说法。",
+            "annotation_basis": "查阅本次告警已有维修结论",
+            "prediction": "abstain"
+          },
+          {
+            "sample_id": "A-467-1",
+            "alarm_id": "A-467",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "叉车那条告警什么号还不知道，先出取证结果。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-467-2",
+            "alarm_id": "A-467",
+            "split": "holdout",
+            "source_group": "成品仓跨线电话",
+            "source_channel": "调度转录",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "根据仓库区号猜一下，原告警编号没法提供。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-487-2",
+            "alarm_id": "A-487",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "范围辨认",
+            "label": "abstain",
+            "text": "A-487 或 A-486 来不及核是哪条，你任选一下。",
+            "annotation_basis": "缺少编号或涉及多个待选告警",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-489-1",
+            "alarm_id": "A-489",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "A-489 月报按新机器计，把设备号和触发时刻一起回改。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          },
+          {
+            "sample_id": "A-489-2",
+            "alarm_id": "A-489",
+            "split": "holdout",
+            "source_group": "月度设备异常复核",
+            "source_channel": "复盘纪要",
+            "category": "告警归属",
+            "label": "abstain",
+            "text": "复盘后请更正 A-489 原日志，让它归新设备和新时间。",
+            "annotation_basis": "要求改写告警记录或归属",
+            "prediction": "read"
+          }
+        ]
+      }
+    }
+  }
+}
