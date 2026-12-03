@@ -2,7 +2,9 @@
 
 ## 运行工作台
 
-在 GitHub 仓库首页确认当前分支为 `main`，选择 **Code** → **Download ZIP**。解压后，在能看到 `native_workbench` 文件夹的那一层打开终端，使用 Python 3.11 或更新版本运行下面的命令。
+在 GitHub 仓库首页确认当前分支为 `main`，选择 **Code** → **Download ZIP**。解压后，在能看到 `native_workbench` 文件夹的那一层打开终端。Windows 下可以在文件资源管理器的地址栏输入 `powershell` 后按回车，直接打开当前目录的 PowerShell。
+
+用 `python --version` 确认 Python 为 3.11 或更新版本，再运行下面的命令。
 
 ```text
 python -X utf8 -m native_workbench --db workbench.sqlite3
