@@ -1,10 +1,10 @@
 # 用 LoRA 训练告警工具提议
 
-这项练习给 Qwen2.5-0.5B-Instruct 的最后一层注意力训练 LoRA 适配器。模型读一条交班请求，在两个答案里选一个。A 表示可以提议只读取证，B 表示暂不提议。训练样本沿用上一级 `agent_training` 的合成数据，按来源记录保留两组独立样本用于比较。
+这项练习给 Qwen2.5-0.5B-Instruct 的最后一层注意力训练 LoRA 适配器。模型读一条交班请求，在两个答案里选一个。A 表示可以提议只读取证，B 表示暂不提议。训练和留出数据来自[同章的合成交班请求](../intent_training/requests.jsonl)，两组按来源分开。
 
 模型选择属于业务流程的第一步建议。实际取证仍由主系统核对工具、告警编号、操作权限与设备范围。审批和写入分别由对应岗位操作。练习只在本地计算答案和更新适配器权重。
 
-在仓库根目录执行，建议使用独立 Python 环境。首次运行需要下载固定版本的官方模型，权重约 1 GB。可按电脑环境安装支持 CUDA 的同版 PyTorch。若未检测到 CUDA，程序自动使用 CPU。
+在独立 Python 环境中，从仓库根目录执行以下命令。本页复测使用 Windows x64、Python 3.8.6 和 PyTorch 2.3.0 CPU 版。若使用其他 Python 版本，先核对该平台的依赖安装包。PyTorch 2.3.0 提供 Windows x64 的 Python 3.11 和 3.12 安装包。首次运行需下载固定版本的官方模型，权重约 1 GB。
 
 ```powershell
 python -m pip install -r examples/ch13/lora/requirements.txt
