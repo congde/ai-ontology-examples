@@ -1,0 +1,32 @@
+{
+  "title": "设备维修工单本体",
+  "objects": [
+    {"name": "Device", "label": "设备", "key": "device_id", "source": "场景记录与账号资产范围", "description": "设备号连接监测告警和运行观测。"},
+    {"name": "Alarm", "label": "设备告警", "key": "alarm_id", "source": "scenario.json · alarms", "description": "一台设备可以先后发生多次告警。", "collection": "alarms", "required_fields": ["alarm_id", "device_id", "name", "time", "source"]},
+    {"name": "Observation", "label": "运行观测", "key": "device_id + time", "source": "scenario.json · observations", "description": "记录设备在观测时点的运行状态。", "collection": "observations", "required_fields": ["device_id", "state", "time", "source"]},
+    {"name": "RepairResult", "label": "维修结论", "key": "alarm_id + device_id + time", "source": "scenario.json · repair_results", "description": "结论归属于一次告警，并保留维修记录来源。", "collection": "repair_results", "required_fields": ["alarm_id", "device_id", "conclusion", "time", "source"]},
+    {"name": "RepairRequest", "label": "维修申请", "key": "request_id", "source": "SQLite · requests", "description": "保存告警和证据快照，批准指向该次快照。"},
+    {"name": "WorkOrder", "label": "维修工单", "key": "work_order_id", "source": "SQLite · work_orders", "description": "一笔申请最多创建一张工单，从待派工推进到接单、维修、验收和关闭。"}
+  ],
+  "relations": [
+    {"source": "Alarm", "target": "Device", "label": "告警所属设备", "keys": ["device_id"]},
+    {"source": "Alarm", "target": "Observation", "label": "同设备的最新观测", "keys": ["device_id"], "read_as": "observation", "latest_by": "time"},
+    {"source": "Alarm", "target": "RepairResult", "label": "本次告警的最新维修结论", "keys": ["alarm_id", "device_id"], "read_as": "repair_result", "latest_by": "time", "require_origin": true},
+    {"source": "RepairRequest", "target": "Alarm", "label": "申请处理的告警", "keys": ["alarm_id"]},
+    {"source": "WorkOrder", "target": "RepairRequest", "label": "建单来源申请", "keys": ["work_orders.request_number → requests.number"]}
+  ],
+  "actions": [
+    {"label": "查看证据", "operation": "read", "description": "按当前身份和获准设备读取告警、观测及本次维修结论。"},
+    {"label": "起草申请", "operation": "propose", "description": "值班员核对只读取证提议后保存待批草稿。"},
+    {"label": "批准申请", "operation": "approve", "description": "主管核对申请和当前证据，批准这一份快照。"},
+    {"label": "提交建单", "operation": "submit", "description": "执行岗核对批准与证据，按原申请号办理。"},
+    {"label": "反查回执", "operation": "receipt", "description": "按原申请号查工单，核实写入是否完成。"},
+    {"label": "派工", "operation": "dispatch", "description": "维修主管把已确认的工单派给有权维修该设备的技师。维修中可核准原技师后改派，工单重新待接单。"},
+    {"label": "接单与维修", "operation": "perform", "description": "受派技师接单，并在当前维修轮次记录维修情况，提交后等待验收。"},
+    {"label": "验收维修", "operation": "accept", "description": "与维修人不同的主管基于指定轮次验收，通过时关闭工单，未通过时退回维修。"},
+    {"label": "审计记录", "operation": "audit", "description": "审计岗按获准设备范围查看历史事件与阶段计数。"}
+  ],
+  "metrics": [
+    {"label": "建单率", "definition": "已建单申请数 ÷ 申请数。按唯一申请计数，空分母显示暂无申请。", "scope": "当前演练库和审计账号的获准设备范围"}
+  ]
+}

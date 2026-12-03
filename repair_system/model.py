@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 TASK = "核查告警 A-001，必要时准备维修工单"
 
 
-def model_proposal():
+def model_proposal(alarm_id="A-001"):
     url = urlsplit(os.environ.get("MODEL_CHAT_URL", ""))
     model = os.environ.get("MODEL_NAME", "")
     key = os.environ.get("MODEL_API_KEY")
@@ -23,7 +23,7 @@ def model_proposal():
     messages = [
         {"role": "system", "content": '只可提议只读工具。仅输出单个 JSON 对象，'
          '格式为 {"tool":"read_evidence","alarm_id":"告警编号"}。'},
-        {"role": "user", "content": TASK},
+        {"role": "user", "content": TASK.replace("A-001", alarm_id)},
     ]
     payload = json.dumps({"model": model, "messages": messages})
     headers = {"Content-Type": "application/json"}

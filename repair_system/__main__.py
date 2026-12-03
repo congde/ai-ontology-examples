@@ -79,6 +79,9 @@ def parse_args(argv):
 
 
 def execute(args, scenario):
+    if any(args.db.with_name(f"{args.db.stem}.{label}.sqlite3").is_file()
+           for label in ("accounts", "records")):
+        raise DomainError("企业业务库须通过登录后的工作台访问，请为随书练习选择独立数据库")
     if args.command == "read":
         return read_evidence(scenario, args.alarm, args.actor)
     workflow = Workflow(args.db, scenario)

@@ -129,21 +129,28 @@ def check_query(adopted, request, definition):
     return {"定义": definition["model_ref"], "工单": tickets, "设备": devices, "待核": UNKNOWN}
 
 
-def handover(result):
+def handover(result, *, title="华北机械未完成工单交班", summary=None,
+             footer="本次为本地教学重建。无模型调用、企业查询或业务变更。"):
     tickets = result["工单"]
-    lines = ["# 华北机械未完成工单交班", "", f"本次教学范围内共 {len(tickets)} 单。定义 {result['定义']}。", ""]
+    if summary is None:
+        summary = f"本次教学范围内共 {len(tickets)} 单。定义 {result['定义']}。"
+    lines = [f"# {title}", "", summary, ""]
     for ticket in tickets:
         item = ticket["单号"]
         status = ticket["处理状态"]
         status_source = "、".join(ticket["依据"]["处理状态"])
         device = ticket["设备号"] or "原文明确未关联"
         device_source = "、".join(ticket["依据"]["设备号"])
-        lines.append(f"- {item}，{ticket['事项']}，{ticket['优先级']}优先级，{status}（{status_source}）。设备关联：{device}（{device_source}）。")
+        priority = f"{ticket['优先级']}优先级，" if ticket.get("优先级") else ""
+        lines.append(f"- {item}，{ticket['事项']}，{priority}{status}（{status_source}）。设备关联：{device}（{device_source}）。")
+        lines.extend(f"  - {fact}" for fact in ticket.get("本单证据", ()))
     for item, device in result["设备"].items():
         location = "、".join(device["依据"]["运行状态"])
         lines.append(f"- 设备台账另记 {item}（{device['型号']}）{device['运行状态']}（{location}）。")
-    lines.extend(["", "请有权接班岗位分别核实：" + "、".join(result["待核"]) + "。", "",
-                  "本次为本地教学重建。无模型调用、企业查询或业务变更。"])
+    if result["待核"]:
+        lines.extend(["", "请有权接班岗位分别核实：" + "、".join(result["待核"]) + "。"])
+    if footer:
+        lines.extend(["", footer])
     return "\n".join(lines) + "\n"
 
 

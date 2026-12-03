@@ -12,16 +12,66 @@ class DomainError(ValueError):
 
 ROLE_OPERATIONS = {
     "operator": {"read", "propose", "receipt"},
-    "supervisor": {"read", "approve", "receipt"},
+    "supervisor": {"read", "approve", "receipt", "dispatch", "accept"},
     "executor": {"read", "submit", "receipt"},
     "auditor": {"read", "audit", "receipt"},
+    "technician": {"read", "receipt", "perform"},
 }
 
-RECORD_FIELDS = {
-    "alarms": ("alarm_id", "device_id", "name", "time", "source"),
-    "observations": ("device_id", "state", "time", "source"),
-    "repair_results": ("alarm_id", "device_id", "conclusion", "time", "source"),
-}
+def _load_ontology():
+    path = Path(__file__).with_name("ontology.json")
+    try:
+        ontology = json.loads(path.read_text(encoding="utf-8"))
+        objects = {obj["name"]: obj for obj in ontology["objects"]}
+        if len(objects) != len(ontology["objects"]):
+            raise ValueError("业务对象名称重复")
+        fields = {
+            obj["collection"]: tuple(obj["required_fields"])
+            for obj in objects.values() if "collection" in obj
+        }
+        if set(fields) != {"alarms", "observations", "repair_results"}:
+            raise ValueError("场景记录集合不完整")
+        if any("time" not in row or "source" not in row for row in fields.values()):
+            raise ValueError("场景记录需要时点和来源")
+        if not {"alarm_id", "device_id"}.issubset(fields["alarms"]):
+            raise ValueError("告警需要告警号和设备号")
+
+        joins = {}
+        for relation in ontology["relations"]:
+            source = objects[relation["source"]]
+            target = objects[relation["target"]]
+            key = relation.get("read_as")
+            if key is None:
+                continue
+            collection = target["collection"]
+            keys = tuple(relation["keys"])
+            if (source.get("collection") != "alarms" or not keys or key in joins
+                    or not set(keys).issubset(fields["alarms"])
+                    or not set(keys).issubset(fields[collection])
+                    or relation["latest_by"] not in fields[collection]):
+                raise ValueError("告警取证关系不完整")
+            joins[key] = {**relation, "collection": collection, "keys": keys}
+        if {name: join["collection"] for name, join in joins.items()} != {
+            "observation": "observations", "repair_result": "repair_results",
+        }:
+            raise ValueError("缺少观测或维修结论关系")
+        observation = joins["observation"]
+        repair_result = joins["repair_result"]
+        if (observation["keys"] != ("device_id",) or observation.get("require_origin")
+                or set(repair_result["keys"]) != {"alarm_id", "device_id"}
+                or not repair_result.get("require_origin")
+                or any(join["latest_by"] != "time" for join in joins.values())):
+            raise ValueError("观测与维修结论的归属键或时点规则不符合约定")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise DomainError("无法加载维修本体定义") from error
+    return ontology, fields, joins
+
+
+ONTOLOGY, RECORD_FIELDS, EVIDENCE_JOINS = _load_ontology()
+
+
+def _record_key(record, fields):
+    return tuple(record[field] for field in fields)
 
 
 def load_scenario(path=None):
@@ -52,11 +102,15 @@ def load_scenario(path=None):
                     or not all(isinstance(row.get(field), str) and row[field] for field in fields)
                     or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["time"])):
                 raise DomainError(f"场景记录 {name} 缺少字段或时点格式有误")
-    alarms = {row["alarm_id"]: row["device_id"] for row in scenario["alarms"]}
-    if len(alarms) != len(scenario["alarms"]):
+    alarms = scenario["alarms"]
+    if len({row["alarm_id"] for row in alarms}) != len(alarms):
         raise DomainError("同一告警编号在场景中只能出现一次")
-    for result in scenario["repair_results"]:
-        if alarms.get(result["alarm_id"]) != result["device_id"]:
+    for relation in EVIDENCE_JOINS.values():
+        if not relation.get("require_origin"):
+            continue
+        keys = relation["keys"]
+        origins = {_record_key(alarm, keys) for alarm in alarms}
+        if any(_record_key(row, keys) not in origins for row in scenario[relation["collection"]]):
             raise DomainError("维修结论必须能核对到原告警与设备")
     return scenario
 
@@ -88,20 +142,20 @@ def read_evidence(scenario, alarm_id, actor):
     except DomainError:
         raise DomainError("未找到可访问的告警") from None
 
-    observation = max(
-        (row for row in scenario["observations"] if row["device_id"] == device_id),
-        key=lambda row: row["time"], default=None,
-    )
-    repair_result = max(
-        (row for row in scenario["repair_results"]
-         if row["alarm_id"] == alarm_id and row["device_id"] == device_id),
-        key=lambda row: row["time"], default=None,
-    )
+    linked = {}
+    for name, relation in EVIDENCE_JOINS.items():
+        keys = relation["keys"]
+        selected = _record_key(alarm, keys)
+        latest_by = relation["latest_by"]
+        record = max(
+            (row for row in scenario[relation["collection"]] if _record_key(row, keys) == selected),
+            key=lambda row: row[latest_by], default=None,
+        )
+        linked[name] = dict(record) if record is not None else None
     return {
         "device_id": device_id,
         "alarm": dict(alarm),
-        "observation": dict(observation) if observation is not None else None,
-        "repair_result": dict(repair_result) if repair_result is not None else None,
+        **linked,
         "rule_version": scenario["rule_version"],
     }
 

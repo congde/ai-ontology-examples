@@ -4,6 +4,7 @@
     "operator": {"role": "operator", "device_ids": ["E-001"]},
     "supervisor": {"role": "supervisor", "device_ids": ["E-001"]},
     "executor": {"role": "executor", "device_ids": ["E-001"]},
+    "technician": {"role": "technician", "device_ids": ["E-001"]},
     "auditor": {"role": "auditor", "device_ids": ["E-001"]},
     "other": {"role": "operator", "device_ids": ["E-002"]}
   },

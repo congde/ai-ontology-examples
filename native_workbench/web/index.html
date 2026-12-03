@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>随书设备维修系统</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <div><strong>设备维修系统</strong><small>《让 AI 管理业务》</small></div>
+      </div>
+      <nav class="navigation" aria-label="工作区">
+        <button type="button" data-view="work" class="selected" aria-current="page">工单办理</button>
+        <button type="button" data-view="ontology">业务本体</button>
+        <button type="button" data-view="review">审计与评测</button>
+        <button type="button" data-view="chapters">全书导览</button>
+      </nav>
+    </aside>
+    <div class="frame">
+      <header class="header">
+        <div><h1 id="view-title">工单办理</h1></div>
+        <div class="identity">
+          <span id="policy" class="badge blue" hidden>业务写入已暂停</span>
+          <label for="actor">当前岗位</label>
+          <select id="actor" aria-label="当前岗位" disabled></select>
+        </div>
+      </header>
+      <main class="content">
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <section id="view" aria-busy="true"><p class="loading">正在读取业务场景…</p></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
