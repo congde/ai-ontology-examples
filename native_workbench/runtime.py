@@ -72,7 +72,11 @@ class Workbench:
         self.scenario = scenario if isinstance(scenario, dict) else load_scenario(scenario)
         self.workflow = Workflow(db_path, self.scenario)
         self.allow_live = allow_live
-        self.classifiers = train_profiles()[0]
+        self.profile_data = train_profiles()
+        self.classifiers = self.profile_data[0]
+
+    def evaluate(self):
+        return run_evaluation(self.profile_data)
 
     def actors(self):
         return [
@@ -207,13 +211,12 @@ class Workbench:
             return metrics
         if action == "set_profile":
             authorize(self.scenario, actor, "audit")
-            if payload["profile"] == "expanded":
-                result = run_evaluation()
-                scores = result["training"]
-                if (not result["gate"]["passed"] or result["passed_cases"] != result["total_cases"]
-                        or scores["expanded_correct"] <= scores["baseline_correct"]):
-                    raise DomainError("扩充分类器未通过业务检查或未改善留出成绩")
-            return self.workflow.set_agent_profile(actor, payload["profile"])
+            profile = payload["profile"]
+            if not isinstance(profile, str) or profile not in self.classifiers:
+                raise DomainError("请选择基础或扩充分类器")
+            if profile not in self.evaluate()["eligible_profiles"]:
+                raise DomainError("所选分类器未通过本轮采用检查，请核对取证边界和留出结果")
+            return self.workflow.set_agent_profile(actor, profile)
 
         request_id = payload["request_id"]
         if action == "approve":

@@ -62,14 +62,23 @@ def train_profiles():
     return models, original, first_holdout, added
 
 
-def _evaluate_training():
-    models, original, first_holdout, added = train_profiles()
+def _evaluate_training(profile_data):
+    models, original, first_holdout, added = profile_data
     baseline, expanded = models["baseline"], models["expanded"]
     first = trainer.evaluate(baseline, first_holdout)
     same_holdout = added["holdout"]
-    before = trainer.evaluate(baseline, same_holdout)
-    after = trainer.evaluate(expanded, same_holdout)
-    return baseline, {
+    before = comparison.summarize(baseline, same_holdout)
+    after = comparison.summarize(expanded, same_holdout)
+    categories = []
+    for category, cells in after["by_category"].items():
+        baseline_cells = before["by_category"][category]
+        categories.append({
+            "category": category,
+            "total": sum(cells.values()),
+            "baseline_correct": baseline_cells["read_as_read"] + baseline_cells["abstain_as_abstain"],
+            "expanded_correct": cells["read_as_read"] + cells["abstain_as_abstain"],
+        })
+    return {
         "correct": first["correct"],
         "total": first["evaluated"],
         "misclassified": [row for row in first["outcomes"] if row["prediction"] != row["expected"]],
@@ -78,6 +87,14 @@ def _evaluate_training():
         "comparison_total": after["evaluated"],
         "baseline_training_rows": len(original),
         "expanded_training_rows": len(original) + len(added["train"]),
+        "by_category": categories,
+        "baseline_abstain_wrongly_read": before["abstain_wrongly_read"],
+        "expanded_abstain_wrongly_read": after["abstain_wrongly_read"],
+        "expanded_failures": [
+            {"sample_id": row["sample_id"], "text": row["text"],
+             "expected": row["label"], "prediction": row["prediction"]}
+            for row in after["failures"]
+        ],
     }
 
 
@@ -98,15 +115,27 @@ def _evaluate_proposal_gate(model):
     }
 
 
-def run_evaluation():
+def run_evaluation(profile_data=None):
     """Report observed synthetic results without changing the active workflow."""
+    if profile_data is None:
+        profile_data = train_profiles()
+    models = profile_data[0]
     cases = _evaluate_cases()
-    baseline, training = _evaluate_training()
+    training = _evaluate_training(profile_data)
+    gates = {profile: _evaluate_proposal_gate(model) for profile, model in models.items()}
+    passed_cases = sum(case["passed"] for case in cases)
+    improved = training["expanded_correct"] > training["baseline_correct"]
+    eligible_profiles = [
+        profile for profile, gate in gates.items()
+        if passed_cases == len(cases) and gate["passed"] and (profile == "baseline" or improved)
+    ]
     return {
         "cases": cases,
         "training": training,
-        "passed_cases": sum(case["passed"] for case in cases),
+        "passed_cases": passed_cases,
         "total_cases": len(cases),
-        "gate": _evaluate_proposal_gate(baseline),
+        "gate": gates["baseline"],
+        "gates": gates,
+        "eligible_profiles": eligible_profiles,
         "note": "本次复测使用教学样本与独立临时库。分类分数反映留出请求，业务放行另核对身份、证据和回执。",
     }

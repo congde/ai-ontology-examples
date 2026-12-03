@@ -10,7 +10,6 @@ from urllib.parse import parse_qs, urlsplit
 
 from repair_system.domain import DomainError, authorize, load_scenario
 
-from .evaluation import run_evaluation
 from .ontology import describe_ontology
 from .runtime import Workbench
 
@@ -112,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
                 authorize(self.server.workbench.scenario, actor, "audit")
                 if data:
                     raise DomainError("复测不需要业务操作参数。")
-                result = run_evaluation()
+                result = self.server.workbench.evaluate()
             else:
                 result = self.server.workbench.action(actor, action, data)
             status = (HTTPStatus.ACCEPTED if isinstance(result, dict)

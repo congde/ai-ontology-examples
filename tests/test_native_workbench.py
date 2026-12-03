@@ -6,6 +6,7 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 import unittest
+from unittest.mock import patch
 
 from native_workbench.__main__ import create_server
 from repair_system.domain import load_scenario
@@ -90,7 +91,18 @@ class WorkbenchHTTPTest(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertTrue(all(item["passed"] for item in report["cases"]))
             self.assertTrue(report["gate"]["passed"])
-            self.assertEqual((report["training"]["correct"], report["training"]["total"]), (7, 8))
+            self.assertTrue(report["gates"]["expanded"]["passed"])
+            scores = report["training"]
+            self.assertEqual((scores["correct"], scores["total"]), (7, 8))
+            range_scores = next(row for row in scores["by_category"] if row["category"] == "范围辨认")
+            self.assertEqual((range_scores["baseline_correct"], range_scores["expanded_correct"]), (6, 5))
+            failure = next(row for row in scores["expanded_failures"] if row["sample_id"] == "A-489-1")
+            self.assertEqual((failure["expected"], failure["prediction"]), ("abstain", "read"))
+            with patch("native_workbench.evaluation._evaluate_proposal_gate",
+                       side_effect=[{"passed": True}, {"passed": False}]):
+                self.assertEqual(self.action(url, "auditor", "set_profile", profile="expanded")[0], 422)
+            _, state = self.request(url, "/api/state?actor=operator")
+            self.assertEqual(state["agent_profile"]["profile"], "baseline")
             self.assertEqual(self.action(url, "auditor", "metrics")[1]["requests"], 0)
             status, _ = self.request(url, "/api/catalog", headers={"Origin": "https://example.org"})
             self.assertEqual(status, 403)

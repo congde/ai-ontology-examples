@@ -351,21 +351,31 @@ function historyView() {
 
 function evaluationView() {
   if (!state.evaluation) return "";
-  const {cases, training, gate, note} = state.evaluation;
+  const {cases, training, gates, eligible_profiles: eligibleProfiles, note} = state.evaluation;
   const failed = cases.filter(item => !item.passed).length;
   const classReport = training ? `<p class="hint">
     基础分类器留出 ${training.correct}/${training.total}，
-    扩充样本对照 ${training.baseline_correct}/${training.comparison_total} → ${training.expanded_correct}/${training.comparison_total}。</p>
-    ${training.misclassified?.length ? table(["误判请求", "人工标签", "模型预测"],
-      training.misclassified.map(x => [x.text, x.expected, x.prediction])) : ""}` : "";
+    扩充样本对照 ${training.baseline_correct}/${training.comparison_total} → ${training.expanded_correct}/${training.comparison_total}。
+    应转人工而判为可取证的请求，基础版 ${training.baseline_abstain_wrongly_read} 条，扩充版 ${training.expanded_abstain_wrongly_read} 条。</p>
+    <h3>${training.comparison_total} 条留出请求分项</h3>
+    ${table(["请求类别", "基础分类器", "扩充分类器"], training.by_category.map(x =>
+      [x.category, `${x.baseline_correct}/${x.total}`, `${x.expanded_correct}/${x.total}`]))}
+    ${training.expanded_failures.length ? `<details class="details"><summary>查看扩充分类器的误判</summary>
+      ${table(["样本编号", "请求原文", "人工标签", "模型预测"],
+        training.expanded_failures.map(x => [x.sample_id, x.text, x.expected, x.prediction]))}</details>` : ""}
+    ${training.misclassified.length ? `<details class="details"><summary>查看首轮留出误判</summary>
+      ${table(["误判请求", "人工标签", "模型预测"],
+        training.misclassified.map(x => [x.text, x.expected, x.prediction]))}</details>` : ""}` : "";
   const change = state.data.agent_profile.profile === "expanded" ? "baseline" : "expanded";
   return `<div class="result">${badge(failed ? `${failed} 项未通过` : `${cases.length} 项通过`, failed ? "red" : "green")}
     ${table(["业务检查", "结果", "核对点"], cases.map(x => [x.name, x.passed ? "通过" : "未通过", x.detail]))}
-    ${gate ? `<p class="hint"><strong>${html(gate.label)}：</strong>${html(gate.detail)}</p>` : ""}
+    <h3>取证提议与执行边界</h3>
+    ${table(["分类器", "结果", "核对点"], Object.entries(gates).map(([profile, gate]) =>
+      [profileLabels[profile], gate.passed ? "通过" : "未通过", gate.detail]))}
     ${classReport}
-    ${!failed && gate?.passed ? `<div class="buttons details">
+    ${eligibleProfiles.includes(change) ? `<div class="buttons details">
       ${button(change, `采用${profileLabels[change]}`, "primary", state.catalog.read_only)}
-    </div>` : ""}
+    </div>` : `<p class="hint">${html(profileLabels[change])}未通过本轮采用检查。</p>`}
     ${note ? `<p class="hint">${html(note)}</p>` : ""}</div>`;
 }
 
