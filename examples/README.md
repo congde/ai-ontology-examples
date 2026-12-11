@@ -26,7 +26,7 @@
 | 章节 | 操作入口 |
 | --- | --- |
 | 第 10 章 企业智能化参考架构 | [接入与回放](ch10/README.md)复用第 1 章的维修案例，对照本地沙箱和只读接入需要的材料。 |
-| 第 11 章 把本体交给智能体 | [本章操作说明](ch11/README.md)收录[四单和五单交班](ch11/ticket_handover/README.md)、[终端交付核查](ch11/delivery/README.md)及第 11.5.1 节的提议校验。 |
+| 第 11 章 把本体交给智能体 | [本章操作说明](ch11/README.md)收录[四单和五单交班](ch11/ticket_handover/README.md)、[终端交付核查](ch11/delivery/README.md)及第 11.5 节的提议校验。 |
 | 第 12 章 行动闭环 | [本章操作说明](ch12/README.md)收录[派工超时与反查](ch12/dispatch/README.md)，第 12.3.2 节复用维修系统练习审批和回执，另有[三条产线演练](ch12/multi_line/README.md)。 |
 | 第 13 章 治理、安全与评测 | [本章操作说明](ch13/README.md)说明[查询范围复测](ch13/query_scope.md)和第 13.7.4 节的回归测试。第 13.8 节依次用[基础分类器](ch13/intent_training/README.md)、[扩充样本对照](ch13/intent_comparison/README.md)和[LoRA 适配器](ch13/lora/README.md)练习训练与留出复测。 |
 
