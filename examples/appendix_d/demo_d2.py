@@ -19,7 +19,7 @@ for row in rows:
         object=base + row["customer_id"],
     ))
 
-# 沿用9.5节同一关系名称查询O-001
+# 沿用9.3.1节同一关系名称查询O-001
 result = store.execute_query("""
 PREFIX ex: <https://example.org/enterprise/>
 SELECT ?customer WHERE { ex:O-001 ex:belongsTo ?customer . }

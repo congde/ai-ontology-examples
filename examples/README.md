@@ -19,7 +19,7 @@
 | 第 6 章 企业本体设计方法 | [申请与回执](ch06/README.md)对应第 6.2.3 节。核对同内容重试是否返回原回执，以及同号改内容时是否保留原工单。 |
 | 第 7 章 语义层 | [订单金额复算](ch07/README.md)，核对汇总、退回重复计算和指标口径。 |
 | 第 8 章 组织记忆与知识图谱 | 按第 8.2.2 节回查报表来源，可复用[第 7 章的复算材料](ch07/README.md)与[附录 D 的来源记录](appendix_d/README.md)。 |
-| 第 9 章 大模型辅助的知识工程 | [订单归属校验](ch09/README.md)对应第 9.5 节。结构检查通过后继续核对原单，再用[工单查询与交班](ch11/ticket_handover/README.md)复算四单清单。 |
+| 第 9 章 大模型辅助的知识工程 | [订单归属校验](ch09/README.md)对应第 9.3.1 节。结构检查通过后继续核对原单，再用[工单查询与交班](ch11/ticket_handover/README.md)复算四单清单。 |
 
 ## 第三篇 架构篇
 
@@ -28,7 +28,7 @@
 | 第 10 章 企业智能化参考架构 | [接入与回放](ch10/README.md)复用第 1 章的维修案例，对照本地沙箱和只读接入需要的材料。 |
 | 第 11 章 把本体交给智能体 | [本章操作说明](ch11/README.md)收录[四单和五单交班](ch11/ticket_handover/README.md)、[终端交付核查](ch11/delivery/README.md)及第 11.5 节的提议校验。 |
 | 第 12 章 行动闭环 | [本章操作说明](ch12/README.md)收录[派工超时与反查](ch12/dispatch/README.md)，第 12.3.2 节复用维修系统练习审批和回执，另有[三条产线演练](ch12/multi_line/README.md)。 |
-| 第 13 章 治理、安全与评测 | [本章操作说明](ch13/README.md)说明[查询范围复测](ch13/query_scope.md)和第 13.7.4 节的回归测试。第 13.8 节依次用[基础分类器](ch13/intent_training/README.md)、[扩充样本对照](ch13/intent_comparison/README.md)和[LoRA 适配器](ch13/lora/README.md)练习训练与留出复测。 |
+| 第 13 章 治理、安全与评测 | [本章操作说明](ch13/README.md)说明[查询范围复测](ch13/query_scope.md)和第 13.4.4 节的回归测试。第 13.5 节依次用[基础分类器](ch13/intent_training/README.md)、[扩充样本对照](ch13/intent_comparison/README.md)和[LoRA 适配器](ch13/lora/README.md)练习训练与留出复测。 |
 
 ## 第四篇 落地篇
 
