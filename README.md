@@ -16,6 +16,8 @@ python -X utf8 -m native_workbench --db workbench.sqlite3
 
 ## 每章示例对应的业务步骤
 
+从[随书指南目录](examples/README.md)按章查找上机步骤。复做回执和交班案例时，可从[第 8 章的时间记录](examples/ch08/README.md)开始，再按[第 12 章](examples/ch12/README.md)办理工单。停写和版本复测见[第 13 章](examples/ch13/README.md)，双产线验收见[第 14 章](examples/ch14/README.md)。
+
 第 16 章的[交班复核练习](examples/ch16/README.md)沿用第 12.7 节的维修工单。
 
 第 9 章的随书资源包括[《本地图查询与来源核对》](examples/appendix_d/README.md)和[《第 9 章工具对照表》](examples/ch09/tools.md)。
