@@ -97,6 +97,6 @@ python -X utf8 -m repair_system --scenario scenario_v2.json --db revision.sqlite
 
 系统在本机用合成场景模拟企业办理，`--actor` 是演练岗位，SQLite 是沙箱记录。现场接入时，按第10–14章核实真实身份、来源系统、写入接口和责任岗位，并用同一组正常与反例验证。
 
-## 第1章纸书单文件练习
+## 第 1 章配套单文件练习
 
-[repair_agent.py](../examples/ch01/repair_agent.py) 提供第 1 章可独立运行的告警、审批和反查练习。把它复制到空目录，在该目录执行 `python -X utf8 repair_agent.py propose`，然后按[告警沙箱、模型回放与系统接入](../examples/ch10/README.md)运行审批和反查。这个单文件程序使用当前目录的 `repair_demo.sqlite3`，可以看到完整系统中的取证、审批和写入怎样从一个入门程序逐步拆开。
+[repair_agent.py](../examples/ch01/repair_agent.py) 提供第 1 章可独立运行的告警、审批和反查练习。把它复制到空目录，在该目录执行 `python -X utf8 repair_agent.py propose`，然后按[告警沙箱、模型回放与系统接入](../examples/ch10/README.md)运行审批和反查。单文件程序使用当前目录的 `repair_demo.sqlite3`。它与完整系统的库不能混用。要继续第 12.7 节，请按[维修与验收说明](../examples/ch12/README.md)核对建单时的数据库路径。
