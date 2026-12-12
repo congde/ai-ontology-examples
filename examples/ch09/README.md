@@ -47,6 +47,10 @@ python3.12 -m venv .venv
 - [order_query.rq](order_query.rq) 按订单号读取关联端点。
 - [check_order.py](check_order.py) 依次运行校验和查询。结构错误时仍打印查询结果，便于比对两步分别回答了什么。
 
+## 核对来源和比较工具
+
+第 9.3.2 节的图 9-4 展示了同一次交班的两份记录。按[《本地图查询与来源核对》](../appendix_d/README.md)生成这两份文件，再用原始摘录查错。第 9.3.3 节的备选工具及复测方法见[《第 9 章工具对照表》](tools.md)。
+
 ## 用四单复算交班清单
 
 第 9.4.2 节的 [ticket_list.py](ticket_list.py) 使用书中四张原单的已核对取值。它只依赖 Python 标准库，也可单独复制到练习目录运行：
